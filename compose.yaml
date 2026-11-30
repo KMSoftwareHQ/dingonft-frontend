@@ -5,6 +5,9 @@ services:
     build:
       context: ./apps/frontend
       dockerfile: Dockerfile.dev
+    # Limits (2026-11-29 audit): live docker update values.
+    mem_limit: 1536m
+    pids_limit: 4096
     restart: unless-stopped
     user: "${DEV_UID:-1001}:${DEV_GID:-1001}"
     environment:
@@ -36,6 +39,9 @@ services:
     build:
       context: ./apps/frontend-v2
       dockerfile: Dockerfile.dev
+    # Limits (2026-11-29 audit): live docker update values.
+    mem_limit: 1280m
+    pids_limit: 4096
     restart: unless-stopped
     user: "${DEV_UID:-1001}:${DEV_GID:-1001}"
     environment:
@@ -67,6 +73,9 @@ services:
   # apply in memory and reset on restart.
   frontend-v2-mock:
     image: node:24.22.1-bookworm-slim
+    # Limits (2026-11-29 audit): live docker update values.
+    mem_limit: 1280m
+    pids_limit: 4096
     restart: unless-stopped
     user: "${DEV_UID:-1001}:${DEV_GID:-1001}"
     working_dir: /mock
@@ -85,6 +94,9 @@ services:
     build:
       context: ./services/link
       dockerfile: Dockerfile.dev
+    # Limits (2026-11-29 audit): live docker update values.
+    mem_limit: 1280m
+    pids_limit: 4096
     restart: unless-stopped
     user: "${DEV_UID:-1001}:${DEV_GID:-1001}"
     environment:
@@ -116,6 +128,9 @@ services:
     build:
       context: ./services/provider
       dockerfile: docker/app/Dockerfile
+    # Limits (2026-11-29 audit): live docker update values.
+    mem_limit: 1280m
+    pids_limit: 4096
     restart: unless-stopped
     depends_on:
       dingocoind:
@@ -145,6 +160,9 @@ services:
 
   dingocoind:
     build: ./services/provider/docker/dingocoind
+    # Limits (2026-11-29 audit): live docker update values.
+    mem_limit: 4864m
+    pids_limit: 4096
     restart: unless-stopped
     volumes:
       - dingo-data:/home/dingo/.dingocoin
@@ -158,6 +176,10 @@ services:
 
   postgres:
     image: postgres:16-alpine
+    # Limits (2026-11-29 audit): live docker update values.
+    mem_limit: 4352m
+    pids_limit: 4096
+    oom_score_adj: -500
     restart: unless-stopped
     environment:
       POSTGRES_USER: dingo
@@ -175,6 +197,9 @@ services:
 
   minio:
     image: quay.io/minio/minio:latest
+    # Limits (2026-11-29 audit): live docker update values.
+    mem_limit: 4352m
+    pids_limit: 4096
     restart: unless-stopped
     command: server /data --console-address :9001
     environment:
